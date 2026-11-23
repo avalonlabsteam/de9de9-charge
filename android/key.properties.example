@@ -1,0 +1,13 @@
+# Copy to `android/key.properties` (gitignored) to sign release builds.
+#
+# Create the upload keystore once (keep it AND its passwords backed up: an
+# installed app can only be updated by an APK signed with the same key):
+#
+#   keytool -genkeypair -v -keystore android/scanner-upload.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+#
+# Paths are relative to the `android/` folder.
+storeFile=scanner-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME
