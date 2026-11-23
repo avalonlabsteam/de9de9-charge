@@ -57,11 +57,13 @@ abstract final class FailureMapper {
       );
     }
     // An empty 401 comes from the JWT middleware: the interceptor already
-    // tried a refresh, so the session is over.
-    if (status == HttpStatus.unauthorized && code == ApiErrorCode.unknown) {
+    // tried a refresh, so the session is over. A SESSION_* code says why.
+    if (status == HttpStatus.unauthorized &&
+        (code == ApiErrorCode.unknown || code.endsSession)) {
       return AppFailure(
         kind: FailureKind.sessionExpired,
-        message: AppStrings.errorSessionExpired,
+        code: code,
+        message: serverMessage ?? AppStrings.errorSessionExpired,
         statusCode: status,
       );
     }
@@ -114,6 +116,9 @@ abstract final class FailureMapper {
     ApiErrorCode.limitPerSale => AppStrings.errorLimitPerSale,
     ApiErrorCode.limitDaily => AppStrings.errorLimitDaily,
     ApiErrorCode.idempotencyConflict => AppStrings.errorIdempotencyConflict,
+    ApiErrorCode.sessionInvalid ||
+    ApiErrorCode.sessionRevoked ||
+    ApiErrorCode.sessionExpired => AppStrings.errorSessionExpired,
     ApiErrorCode.unknown => AppStrings.errorGeneric,
   };
 

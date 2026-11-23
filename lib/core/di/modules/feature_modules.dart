@@ -51,7 +51,7 @@ import 'package:get_it/get_it.dart';
 void registerAuthModule(GetIt sl) {
   sl
     ..registerLazySingleton<AuthRemoteDataSource>(
-      () => AuthRemoteDataSourceImpl(sl(instanceName: DioName.public)),
+      () => AuthRemoteDataSourceImpl(sl(instanceName: DioName.public), sl()),
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(remote: sl(), session: sl()),

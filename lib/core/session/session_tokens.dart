@@ -1,7 +1,9 @@
+import 'dart:convert';
+
 import 'package:equatable/equatable.dart';
 
-/// The agent's tokens. There is one refresh token per account: signing in on
-/// a second phone makes this one's next refresh fail.
+/// The agent's tokens on this phone. The server keeps one session per phone
+/// (see `AppInstall`): signing in on another phone leaves this one alone.
 final class SessionTokens extends Equatable {
   const SessionTokens({
     required this.accessToken,
@@ -17,8 +19,41 @@ final class SessionTokens extends Equatable {
   /// sale, to the agent who made it).
   final String agentId;
 
-  /// UTC. Informational: the interceptor refreshes on the server's 401.
+  /// When the access token expires, on **this phone's clock** (UTC): when it
+  /// was received plus its lifetime (see [localExpiryOf]). The interceptor
+  /// refreshes shortly before. Null when unknown: the server's 401 then
+  /// triggers the refresh.
   final DateTime? accessTokenExpiry;
+
+  /// Whether the access token expires within [margin] (false when unknown).
+  bool expiresWithin(Duration margin, {DateTime? now}) {
+    final expiry = accessTokenExpiry;
+    if (expiry == null) return false;
+    return !(now ?? DateTime.now()).toUtc().add(margin).isBefore(expiry);
+  }
+
+  /// [receivedAt] plus the token's lifetime (its `exp` minus its `nbf`, both
+  /// server times), so a phone whose clock is wrong still refreshes on time.
+  /// Null when the token can't be read.
+  static DateTime? localExpiryOf(
+    String accessToken, {
+    required DateTime receivedAt,
+  }) {
+    final parts = accessToken.split('.');
+    if (parts.length != 3) return null;
+    try {
+      final payload = jsonDecode(
+        utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+      );
+      if (payload is! Map) return null;
+      final exp = payload['exp'];
+      final start = payload['nbf'] ?? payload['iat'];
+      if (exp is! num || start is! num || exp <= start) return null;
+      return receivedAt.toUtc().add(Duration(seconds: (exp - start).floor()));
+    } on FormatException {
+      return null;
+    }
+  }
 
   SessionTokens copyWith({
     String? accessToken,

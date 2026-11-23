@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:de9de9_scanner/core/error/result.dart';
 import 'package:de9de9_scanner/core/session/session_tokens.dart';
@@ -11,6 +10,9 @@ import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
 import 'package:de9de9_scanner/features/sale/domain/repositories/sale_repository.dart';
 import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 class InMemoryTokenStorage implements TokenStorage {
   SessionTokens? tokens;
@@ -147,3 +149,83 @@ abstract final class CoinRangeFixture {
     commissionRatePercent: 7.5,
   );
 }
+
+/// Secure storage in memory; [failReads] reads throw first, like a keystore
+/// that is busy or can't open its key.
+class FakeSecureStorage extends Fake implements FlutterSecureStorage {
+  FakeSecureStorage({this.failReads = 0});
+
+  final values = <String, String>{};
+  int failReads;
+  int reads = 0;
+  final deleted = <String>[];
+
+  @override
+  Future<String?> read({
+    required String key,
+    IOSOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    MacOsOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    reads++;
+    if (failReads > 0) {
+      failReads--;
+      throw PlatformException(code: 'KeystoreBusy');
+    }
+    return values[key];
+  }
+
+  @override
+  Future<void> write({
+    required String key,
+    required String? value,
+    IOSOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    MacOsOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    if (value == null) {
+      values.remove(key);
+    } else {
+      values[key] = value;
+    }
+  }
+
+  @override
+  Future<void> delete({
+    required String key,
+    IOSOptions? iOptions,
+    AndroidOptions? aOptions,
+    LinuxOptions? lOptions,
+    WebOptions? webOptions,
+    MacOsOptions? mOptions,
+    WindowsOptions? wOptions,
+  }) async {
+    deleted.add(key);
+    values.remove(key);
+  }
+}
+
+/// An access token shaped like the server's: its payload carries `nbf` and
+/// `exp` (server times). The signature is not checked by the app.
+String fakeJwt(
+  String name, {
+  Duration lifetime = const Duration(hours: 1),
+  DateTime? issuedAt,
+}) {
+  String part(Object json) =>
+      base64Url.encode(utf8.encode(jsonEncode(json))).replaceAll('=', '');
+  final nbf =
+      (issuedAt ?? DateTime.utc(2026, 1, 1)).millisecondsSinceEpoch ~/ 1000;
+  return '${part({'alg': 'HS256', 'typ': 'JWT'})}.'
+      '${part({'sub': name, 'nbf': nbf, 'exp': nbf + lifetime.inSeconds})}.sig';
+}
+
+/// A transport failure, as the HTTP adapter reports it.
+DioException offline(RequestOptions o) =>
+    DioException.connectionError(requestOptions: o, reason: 'offline');

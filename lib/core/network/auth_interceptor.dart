@@ -10,13 +10,15 @@ import 'package:dio/dio.dart';
 
 /// Signs every call and keeps the session honest:
 ///
-///  * attaches `Authorization: Bearer <access token>`;
-///  * on an **empty-body 401** (JWT middleware: token expired), refreshes once
-///    and replays the request (same body, so a sale keeps its idempotency key);
-///  * on a 401 with a body (`INVALID_CREDENTIALS`: the session is invalid), or
-///    a refused refresh, signs out;
-///  * on `403 ACCOUNT_SUSPENDED` (checked by the server on every call), signs
-///    out with the server's message.
+///  * attaches `Authorization: Bearer <access token>`, refreshing it first
+///    when it expires within [TokenRefresher.refreshMargin];
+///  * on a **401 without a session code** (JWT middleware: token expired),
+///    refreshes once and replays the request (same body, so a sale keeps its
+///    idempotency key);
+///  * signs out only on the server's word: `401 SESSION_INVALID` /
+///    `SESSION_REVOKED` / `SESSION_EXPIRED`, `403 ACCOUNT_SUSPENDED` (checked
+///    on every call), a refused refresh, or a replay refused again. A network
+///    failure never signs out.
 class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required this._dio,
@@ -36,13 +38,29 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final tokens = await _session.readTokens();
-    if (tokens == null) {
+    final stored = await _session.readTokens();
+    if (stored == null) {
       const ended = SessionEndedException(SignOutReason.sessionExpired);
       await _session.close(ended.reason);
       return handler.reject(
         DioException(requestOptions: options, error: ended),
       );
+    }
+    var tokens = stored;
+    // Refresh ahead of time, so the call doesn't leave with a dying token
+    // (after a night away, the first call of the morning).
+    if (tokens.expiresWithin(TokenRefresher.refreshMargin)) {
+      try {
+        tokens = await _refresher.refresh();
+      } on SessionEndedException catch (ended) {
+        await _session.close(ended.reason, message: ended.message);
+        return handler.reject(
+          DioException(requestOptions: options, error: ended),
+        );
+      } on DioException {
+        // No network: go with the current token. If the server refuses it,
+        // onError refreshes again.
+      }
     }
     options.headers[HttpHeaders.authorizationHeader] =
         'Bearer ${tokens.accessToken}';
@@ -71,10 +89,17 @@ class AuthInterceptor extends Interceptor {
 
     // 401.
     final options = err.requestOptions;
-    final emptyBody =
-        envelope.code == ApiErrorCode.unknown && envelope.message == null;
-    if (!emptyBody || options.extra[_replayedKey] == true) {
-      AppLogger.w('[Auth] session refused: signing out');
+    if (envelope.code.endsSession ||
+        envelope.code == ApiErrorCode.invalidCredentials) {
+      AppLogger.w('[Auth] session ended (${envelope.code.wire}): signing out');
+      await _session.close(
+        SignOutReason.sessionExpired,
+        message: envelope.message,
+      );
+      return handler.next(err);
+    }
+    if (options.extra[_replayedKey] == true) {
+      AppLogger.w('[Auth] refused again after a refresh: signing out');
       await _session.close(SignOutReason.sessionExpired);
       return handler.next(err);
     }

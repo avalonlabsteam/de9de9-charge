@@ -4,6 +4,7 @@ abstract final class ScannerApi {
 
   static const login = '$_root/auth/login';
   static const refresh = '$_root/auth/refresh';
+  static const logout = '$_root/auth/logout';
 
   static const me = '$_root/me';
   static const todaySummary = '$_root/me/summary';
