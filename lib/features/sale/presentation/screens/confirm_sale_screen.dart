@@ -1,18 +1,19 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/gradient_button.dart';
-import 'package:de9de9_scanner/core/widgets/info_banner.dart';
-import 'package:de9de9_scanner/core/widgets/pro_avatar.dart';
-import 'package:de9de9_scanner/features/sale/presentation/confirm_sale_args.dart';
-import 'package:de9de9_scanner/features/sale/presentation/cubit/confirm_sale_cubit.dart';
-import 'package:de9de9_scanner/features/sale/presentation/widgets/sale_item_summary.dart';
-import 'package:de9de9_scanner/features/sale/presentation/widgets/sale_receipt_view.dart';
-import 'package:de9de9_scanner/features/visit/presentation/widgets/visit_countdown.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/gradient_button.dart';
+import 'package:de9de9_charge/core/widgets/info_banner.dart';
+import 'package:de9de9_charge/core/widgets/pro_avatar.dart';
+import 'package:de9de9_charge/features/sale/presentation/confirm_sale_args.dart';
+import 'package:de9de9_charge/features/sale/presentation/cubit/confirm_sale_cubit.dart';
+import 'package:de9de9_charge/features/sale/presentation/widgets/sale_item_summary.dart';
+import 'package:de9de9_charge/features/sale/presentation/widgets/sale_receipt_view.dart';
+import 'package:de9de9_charge/features/visit/presentation/widgets/visit_countdown.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The safety step: there is no undo for the agent. Shows who, what and how
@@ -209,7 +210,7 @@ class _ConfirmButton extends StatelessWidget {
         (code.requiresRescan || code.requiresVisitReload);
     return GradientButton(
       label: retrying ? AppStrings.retrySameSale : AppStrings.confirmButton,
-      icon: retrying ? Icons.refresh_rounded : Icons.payments_rounded,
+      icon: retrying ? LucideIcons.refreshCw : LucideIcons.banknote,
       loading: state.status == ConfirmSaleStatus.submitting,
       height: 64,
       onPressed: blocked ? null : context.read<ConfirmSaleCubit>().confirm,

@@ -1,7 +1,7 @@
 /// Every text the agent reads, in French (the language of the field team and
 /// of the server's messages). Kept in one place so a translation is one file.
 abstract final class AppStrings {
-  static const appName = 'De9de9 Scanner';
+  static const appName = 'De9de9 Charge';
 
   // ── Common ────────────────────────────────────────────────────────────
   static const retry = 'Réessayer';
@@ -74,7 +74,7 @@ abstract final class AppStrings {
   static const scanButton = 'Scanner un QR code';
   static const history = 'Historique';
   static const logout = 'Se déconnecter';
-  static const logoutConfirm = 'Se déconnecter de De9de9 Scanner ?';
+  static const logoutConfirm = 'Se déconnecter de De9de9 Charge ?';
   static const pendingSaleTitle = 'Vente non confirmée';
   static String pendingSaleBody(String pro, String amount) =>
       "La vente à $pro ($amount) n'a pas reçu de reçu. Reprenez-la pour la "

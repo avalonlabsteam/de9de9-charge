@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/home/domain/usecases/agent_day_use_cases.dart';
-import 'package:de9de9_scanner/features/home/presentation/cubit/home_state.dart';
-import 'package:de9de9_scanner/features/sale/domain/usecases/pending_sale_use_cases.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/home/domain/usecases/agent_day_use_cases.dart';
+import 'package:de9de9_charge/features/home/presentation/cubit/home_state.dart';
+import 'package:de9de9_charge/features/sale/domain/usecases/pending_sale_use_cases.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The agent's day. Follows sales made on other screens through the sale

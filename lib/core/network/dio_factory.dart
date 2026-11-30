@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/config/app_config.dart';
-import 'package:de9de9_scanner/core/network/api_log_interceptor.dart';
+import 'package:de9de9_charge/core/config/app_config.dart';
+import 'package:de9de9_charge/core/network/api_log_interceptor.dart';
 import 'package:dio/dio.dart';
 
 /// Names of the [Dio] instances registered in the service locator.

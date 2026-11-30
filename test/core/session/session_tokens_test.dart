@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fakes.dart';

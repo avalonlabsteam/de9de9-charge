@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/session/token_storage.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/domain/repositories/sale_repository.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/session/token_storage.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/domain/repositories/sale_repository.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/offers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';

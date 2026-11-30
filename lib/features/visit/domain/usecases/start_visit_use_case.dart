@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/location/location_service.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
-import 'package:de9de9_scanner/features/visit/domain/repositories/visit_repository.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/location/location_service.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/features/visit/domain/repositories/visit_repository.dart';
 
 class StartVisitUseCase {
   const StartVisitUseCase(this._repository);

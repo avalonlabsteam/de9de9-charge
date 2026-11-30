@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
 
 /// What the confirm screen is opened with.
 class ConfirmSaleArgs {

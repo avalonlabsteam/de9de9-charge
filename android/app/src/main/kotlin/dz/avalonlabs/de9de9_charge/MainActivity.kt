@@ -1,4 +1,4 @@
-package dz.de9de9.scanner
+package dz.avalonlabs.de9de9_charge
 
 import io.flutter.embedding.android.FlutterActivity
 

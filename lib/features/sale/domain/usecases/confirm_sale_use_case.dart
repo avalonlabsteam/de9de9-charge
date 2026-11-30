@@ -1,10 +1,10 @@
-import 'package:de9de9_scanner/core/error/api_error_code.dart';
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_attempt.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/repositories/sale_repository.dart';
+import 'package:de9de9_charge/core/error/api_error_code.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_attempt.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/repositories/sale_repository.dart';
 import 'package:uuid/uuid.dart';
 
 /// Sends a sale exactly once, whatever the network does.

@@ -1,5 +1,6 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A full-area error with a retry button.
@@ -22,7 +23,7 @@ class FailureView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              offline ? Icons.wifi_off_rounded : Icons.error_outline_rounded,
+              offline ? LucideIcons.wifiOff : LucideIcons.circleAlert,
               size: 56,
               color: theme.colorScheme.error,
             ),
@@ -36,7 +37,7 @@ class FailureView extends StatelessWidget {
               const SizedBox(height: 24),
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(LucideIcons.refreshCw),
                 label: const Text(AppStrings.retry),
               ),
             ],

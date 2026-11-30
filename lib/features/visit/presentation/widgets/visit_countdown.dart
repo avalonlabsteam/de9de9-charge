@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Visite valide encore 28:04", ticking. Turns amber in the last 5 minutes,
@@ -77,7 +78,7 @@ class _VisitCountdownState extends State<VisitCountdown> {
     final content = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.timer_outlined, size: 18, color: color),
+        Icon(LucideIcons.timer, size: 18, color: color),
         const SizedBox(width: 6),
         // Never wider than the room it is given: a narrow phone or a large
         // system font cuts it rather than overflowing.

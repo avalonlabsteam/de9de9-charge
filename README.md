@@ -1,4 +1,4 @@
-# de9de9_scanner
+# De9de9 Charge
 
 A new Flutter project.
 

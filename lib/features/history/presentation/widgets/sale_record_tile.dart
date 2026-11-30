@@ -1,8 +1,9 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One sale: who, what, how much, and the agent's commission.
@@ -31,11 +32,7 @@ class SaleRecordTile extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: AppColors.primary.withValues(alpha: 0.18),
           foregroundColor: AppColors.primaryStrong,
-          child: Icon(
-            isCoins
-                ? Icons.monetization_on_rounded
-                : Icons.workspace_premium_rounded,
-          ),
+          child: Icon(isCoins ? LucideIcons.coins : LucideIcons.crown),
         ),
         title: Text(
           sale.professionalDisplayName,

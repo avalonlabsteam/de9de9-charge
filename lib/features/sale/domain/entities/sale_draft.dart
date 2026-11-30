@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
 import 'package:equatable/equatable.dart';
 
 /// A sale on the confirm screen: everything needed to show it and to send it,

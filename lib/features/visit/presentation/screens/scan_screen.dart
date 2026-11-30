@@ -1,12 +1,13 @@
-import 'package:de9de9_scanner/core/di/injector.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/location/location_service.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/features/visit/presentation/cubit/scan_cubit.dart';
+import 'package:de9de9_charge/core/di/injector.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/location/location_service.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/features/visit/presentation/cubit/scan_cubit.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -66,6 +67,8 @@ class _ScanScreenState extends State<ScanScreen> {
         extendBodyBehindAppBar: true,
         appBar: AppBar(
           foregroundColor: Colors.white,
+          // The camera is black in both modes.
+          systemOverlayStyle: AppTheme.systemBarsOverCamera,
           title: const Text(
             AppStrings.scanTitle,
             style: TextStyle(color: Colors.white, fontSize: 16),
@@ -108,7 +111,7 @@ class _TorchButton extends StatelessWidget {
         return IconButton(
           onPressed: controller.toggleTorch,
           icon: Icon(
-            on ? Icons.flash_on_rounded : Icons.flash_off_rounded,
+            on ? LucideIcons.flashlight : LucideIcons.flashlightOff,
             color: Colors.white,
           ),
         );
@@ -202,7 +205,7 @@ class _StatusPanel extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                Icons.error_rounded,
+                LucideIcons.circleAlert,
                 color: Theme.of(context).colorScheme.error,
               ),
               const SizedBox(height: 8),
@@ -215,14 +218,14 @@ class _StatusPanel extends StatelessWidget {
               if (state.failure!.isTransient) ...[
                 FilledButton.icon(
                   onPressed: cubit.retry,
-                  icon: const Icon(Icons.refresh_rounded),
+                  icon: const Icon(LucideIcons.refreshCw),
                   label: const Text(AppStrings.retry),
                 ),
                 const SizedBox(height: 8),
               ],
               OutlinedButton.icon(
                 onPressed: cubit.rescan,
-                icon: const Icon(Icons.qr_code_scanner_rounded),
+                icon: const Icon(LucideIcons.scanQrCode),
                 label: const Text(AppStrings.scanAgain),
               ),
             ],
@@ -264,9 +267,7 @@ class _CameraError extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                denied
-                    ? Icons.no_photography_rounded
-                    : Icons.videocam_off_rounded,
+                denied ? LucideIcons.cameraOff : LucideIcons.videoOff,
                 color: Colors.white,
                 size: 56,
               ),

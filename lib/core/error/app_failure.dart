@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/core/error/api_error_code.dart';
+import 'package:de9de9_charge/core/error/api_error_code.dart';
 import 'package:equatable/equatable.dart';
 
 /// What kind of thing went wrong, independent of what the server said.

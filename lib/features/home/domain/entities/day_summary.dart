@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
 import 'package:equatable/equatable.dart';
 
 /// The agent's figures for today and this month (Algiers calendar).

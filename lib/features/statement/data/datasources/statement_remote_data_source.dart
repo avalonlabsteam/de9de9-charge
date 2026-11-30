@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/statement/data/models/monthly_statement_model.dart';
-import 'package:de9de9_scanner/features/statement/domain/entities/monthly_statement.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/statement/data/models/monthly_statement_model.dart';
+import 'package:de9de9_charge/features/statement/domain/entities/monthly_statement.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class StatementRemoteDataSource {

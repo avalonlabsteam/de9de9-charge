@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:de9de9_scanner/features/visit/domain/entities/commission.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/commission.dart';
 import 'package:equatable/equatable.dart';
 
 /// How many coins the agent may sell on this visit, and at what price. The

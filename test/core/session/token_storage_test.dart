@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/session/token_storage.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/session/token_storage.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fakes.dart';

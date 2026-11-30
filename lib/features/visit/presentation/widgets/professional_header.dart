@@ -1,8 +1,9 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/pro_avatar.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/professional.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/pro_avatar.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/professional.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The pro's photo and display name, **large**: the agent checks it is the
@@ -35,7 +36,7 @@ class ProfessionalHeader extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.place_rounded, size: 18),
+              const Icon(LucideIcons.mapPin, size: 18),
               const SizedBox(width: 4),
               Flexible(child: Text(wilaya, style: textTheme.bodyLarge)),
             ],
@@ -73,10 +74,7 @@ class ProfessionalStatus extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            const Icon(
-              Icons.workspace_premium_rounded,
-              color: AppColors.primaryStrong,
-            ),
+            const Icon(LucideIcons.crown, color: AppColors.primaryStrong),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

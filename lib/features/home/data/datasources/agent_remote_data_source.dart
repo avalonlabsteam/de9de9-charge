@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/features/home/data/models/day_summary_model.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/features/home/data/models/day_summary_model.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class AgentRemoteDataSource {

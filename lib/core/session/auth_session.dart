@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/error/exceptions.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/session/token_storage.dart';
+import 'package:de9de9_charge/core/error/exceptions.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/session/token_storage.dart';
 import 'package:flutter/foundation.dart';
 
 enum SessionStatus { unknown, authenticated, unauthenticated }

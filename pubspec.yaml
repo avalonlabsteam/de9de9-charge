@@ -1,5 +1,5 @@
-name: de9de9_scanner
-description: "De9de9 Scanner — field sales app for De9de9 commercial agents (scan a pro QR, sell coins or a plan for cash)."
+name: de9de9_charge
+description: "De9de9 Charge — field sales app for De9de9 commercial agents (scan a pro QR, sell coins or a plan for cash)."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -57,6 +57,7 @@ dependencies:
   # Reads the pro's QR code (raw text is sent to the server as is).
   mobile_scanner: ^7.5.0
   image_picker: ^1.2.1
+  lucide_icons_flutter: ^4.0.3
 
 dev_dependencies:
   flutter_test:
@@ -70,6 +71,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.3.11
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -124,3 +127,38 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# ── Branding (De9de9 Charge) ──────────────────────────────────────────────
+# Sources live in assets/branding/ (not bundled in the app). After changing
+# one of them, regenerate the native files:
+#   dart run flutter_launcher_icons
+#   dart run flutter_native_splash:create
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  # iOS and pre-adaptive Android: opaque white square, logo at 78 %.
+  image_path: "assets/branding/icon.png"
+  # Android 8+: the logo on a white layer, kept inside the circle every
+  # launcher shape shows (checked with the 16 % inset below).
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/branding/icon_foreground.png"
+  adaptive_icon_foreground_inset: 16
+  min_sdk_android: 21
+  # App Store Connect rejects icons with an alpha channel.
+  remove_alpha_ios: true
+  background_color_ios: "#FFFFFF"
+
+flutter_native_splash:
+  # White in light and dark mode: the logo is designed for a light background.
+  color: "#FFFFFF"
+  # iOS and Android up to 11 (read as 4x: about 220 dp wide).
+  image: assets/branding/splash.png
+  android_12:
+    # 1152 px, the logo inside the 768 px circle Android 12+ shows.
+    image: assets/branding/splash_android12.png
+    color: "#FFFFFF"
+  web: false
+  # The generator rewrites the activity's orientation from this value (and
+  # removes it when unset): keep the app's portrait lock.
+  android_screen_orientation: portrait

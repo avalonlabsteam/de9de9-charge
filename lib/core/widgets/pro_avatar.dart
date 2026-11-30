@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A professional's photo, or their initials when there is none (or it fails

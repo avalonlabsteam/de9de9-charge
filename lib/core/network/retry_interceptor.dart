@@ -1,6 +1,6 @@
 import 'dart:io' show SocketException;
 
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 
 /// Retries transient transport failures with exponential back-off (ported

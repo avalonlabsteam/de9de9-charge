@@ -1,18 +1,19 @@
-import 'package:de9de9_scanner/core/widgets/label_value_row.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/app_snack_bar.dart';
-import 'package:de9de9_scanner/core/widgets/failure_view.dart';
-import 'package:de9de9_scanner/core/widgets/pro_avatar.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
-import 'package:de9de9_scanner/features/home/presentation/widgets/day_summary_cards.dart';
-import 'package:de9de9_scanner/features/profile/presentation/cubit/profile_cubit.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/app_snack_bar.dart';
+import 'package:de9de9_charge/core/widgets/failure_view.dart';
+import 'package:de9de9_charge/core/widgets/label_value_row.dart';
+import 'package:de9de9_charge/core/widgets/pro_avatar.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/features/home/presentation/widgets/day_summary_cards.dart';
+import 'package:de9de9_charge/features/profile/presentation/cubit/profile_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Mon profil": who the agent is, their figures, their photo.
@@ -27,12 +28,12 @@ class ProfileScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_camera_rounded),
+              leading: const Icon(LucideIcons.camera),
               title: const Text(AppStrings.camera),
               onTap: () => Navigator.pop(context, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_rounded),
+              leading: const Icon(LucideIcons.images),
               title: const Text(AppStrings.gallery),
               onTap: () => Navigator.pop(context, ImageSource.gallery),
             ),
@@ -130,16 +131,16 @@ class ProfileScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         ListTile(
-                          leading: const Icon(Icons.summarize_rounded),
+                          leading: const Icon(LucideIcons.fileText),
                           title: const Text(AppStrings.statementTitle),
-                          trailing: const Icon(Icons.chevron_right_rounded),
+                          trailing: const Icon(LucideIcons.chevronRightDir),
                           onTap: () => context.push(AppRoutes.statement),
                         ),
                         const Divider(height: 1),
                         ListTile(
-                          leading: const Icon(Icons.receipt_long_rounded),
+                          leading: const Icon(LucideIcons.receiptText),
                           title: const Text(AppStrings.history),
-                          trailing: const Icon(Icons.chevron_right_rounded),
+                          trailing: const Icon(LucideIcons.chevronRightDir),
                           onTap: () => context.push(AppRoutes.history),
                         ),
                       ],
@@ -152,7 +153,7 @@ class ProfileScreen extends StatelessWidget {
                       side: const BorderSide(color: AppColors.danger),
                     ),
                     onPressed: () => _confirmLogout(context),
-                    icon: const Icon(Icons.logout_rounded),
+                    icon: const Icon(LucideIcons.logOut),
                     label: const Text(AppStrings.logout),
                   ),
                 ],
@@ -203,7 +204,7 @@ class _PhotoHeader extends StatelessWidget {
                   radius: 18,
                   backgroundColor: AppColors.primaryStrong,
                   foregroundColor: Colors.white,
-                  child: const Icon(Icons.photo_camera_rounded, size: 18),
+                  child: const Icon(LucideIcons.camera, size: 18),
                 ),
               ),
             ],
@@ -232,11 +233,11 @@ class _IdentityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final rows = [
-      (Icons.badge_rounded, AppStrings.agentCode, agent.code),
-      (Icons.phone_rounded, AppStrings.phone, agent.phoneNumber),
-      (Icons.email_rounded, AppStrings.email, agent.email),
+      (LucideIcons.idCard, AppStrings.agentCode, agent.code),
+      (LucideIcons.phone, AppStrings.phone, agent.phoneNumber),
+      (LucideIcons.mail, AppStrings.email, agent.email),
       (
-        Icons.percent_rounded,
+        LucideIcons.percent,
         AppStrings.commissionRate,
         Formatters.percent(agent.commissionRatePercent),
       ),

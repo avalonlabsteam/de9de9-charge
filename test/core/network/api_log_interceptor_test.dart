@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/network/api_log_interceptor.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/network/api_log_interceptor.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
