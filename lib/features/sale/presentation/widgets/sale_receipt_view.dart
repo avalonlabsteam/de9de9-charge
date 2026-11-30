@@ -1,12 +1,13 @@
-import 'package:de9de9_scanner/core/widgets/label_value_row.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/info_banner.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/info_banner.dart';
+import 'package:de9de9_charge/core/widgets/label_value_row.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Encaissez 1 000 DA", the receipt, and where to go next.
@@ -56,7 +57,7 @@ class SaleReceiptView extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
         children: [
           const Icon(
-            Icons.check_circle_rounded,
+            LucideIcons.circleCheckBig,
             size: 88,
             color: AppColors.success,
           ),
@@ -107,14 +108,14 @@ class SaleReceiptView extends StatelessWidget {
           if (fromVisit) ...[
             FilledButton.icon(
               onPressed: () => context.pop(),
-              icon: const Icon(Icons.add_shopping_cart_rounded),
+              icon: const Icon(LucideIcons.circlePlus),
               label: const Text(AppStrings.anotherSaleSamePro),
             ),
             const SizedBox(height: 12),
           ],
           OutlinedButton.icon(
             onPressed: () => context.go(AppRoutes.scan),
-            icon: const Icon(Icons.qr_code_scanner_rounded),
+            icon: const Icon(LucideIcons.scanQrCode),
             label: const Text(AppStrings.scanAnother),
           ),
           const SizedBox(height: 4),

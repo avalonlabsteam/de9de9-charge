@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/auth/data/models/agent_model.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/auth/data/models/agent_model.dart';
 
 /// `POST /auth/login` → `{ token, refreshToken, accessTokenExpiry, agent }`.
 class LoginResponseModel {

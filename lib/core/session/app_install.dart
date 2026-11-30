@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';

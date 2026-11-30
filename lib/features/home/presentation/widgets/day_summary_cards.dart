@@ -1,7 +1,8 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "À remettre": the cash the agent owes the company (commission already
@@ -26,7 +27,7 @@ class ToHandOverCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.payments_rounded, color: white),
+              const Icon(LucideIcons.banknote, color: white),
               const SizedBox(width: 8),
               Text(
                 AppStrings.toHandOver,
@@ -97,19 +98,11 @@ class PeriodStats extends StatelessWidget {
   Widget build(BuildContext context) {
     final stats = [
       if (visits != null)
-        (
-          Icons.storefront_rounded,
-          AppStrings.visits,
-          Formatters.number(visits!),
-        ),
-      (Icons.point_of_sale_rounded, AppStrings.sales, Formatters.number(sales)),
+        (LucideIcons.store, AppStrings.visits, Formatters.number(visits!)),
+      (LucideIcons.shoppingBag, AppStrings.sales, Formatters.number(sales)),
+      (LucideIcons.wallet, AppStrings.collected, Formatters.money(amountDzd)),
       (
-        Icons.account_balance_wallet_rounded,
-        AppStrings.collected,
-        Formatters.money(amountDzd),
-      ),
-      (
-        Icons.savings_rounded,
+        LucideIcons.piggyBank,
         AppStrings.commission,
         Formatters.money(commissionDzd),
       ),

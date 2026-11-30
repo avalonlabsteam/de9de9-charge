@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
 
 abstract interface class SaleRepository {
   /// `POST /visits/{visitId}/sales`. [draft] must carry its idempotency key.

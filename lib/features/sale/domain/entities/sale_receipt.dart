@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
 import 'package:equatable/equatable.dart';
 
 /// The server's receipt for a sale.

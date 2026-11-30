@@ -1,8 +1,9 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
 import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What is being sold, on the confirm screen: the coin stepper, or the plan.
@@ -111,7 +112,7 @@ class _CoinsStepper extends StatelessWidget {
         Row(
           children: [
             _RoundButton(
-              icon: Icons.remove_rounded,
+              icon: LucideIcons.minus,
               onPressed: editable && item.coins > range.lowest
                   ? () => onChanged(item.coins - step)
                   : null,
@@ -138,7 +139,7 @@ class _CoinsStepper extends StatelessWidget {
               ),
             ),
             _RoundButton(
-              icon: Icons.add_rounded,
+              icon: LucideIcons.plus,
               onPressed: editable && item.coins < range.highest
                   ? () => onChanged(item.coins + step)
                   : null,
@@ -209,7 +210,7 @@ class _PlanSummary extends StatelessWidget {
           radius: 24,
           backgroundColor: AppColors.primary.withValues(alpha: 0.18),
           foregroundColor: AppColors.primaryStrong,
-          child: const Icon(Icons.workspace_premium_rounded),
+          child: const Icon(LucideIcons.crown),
         ),
         const SizedBox(width: 14),
         Expanded(

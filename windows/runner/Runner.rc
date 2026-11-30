@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "de9de9_scanner" "\0"
+            VALUE "CompanyName", "dz.avalonlabs" "\0"
+            VALUE "FileDescription", "De9de9 Charge" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "de9de9_scanner" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "de9de9_scanner.exe" "\0"
-            VALUE "ProductName", "de9de9_scanner" "\0"
+            VALUE "InternalName", "de9de9_charge" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 dz.avalonlabs. All rights reserved." "\0"
+            VALUE "OriginalFilename", "de9de9_charge.exe" "\0"
+            VALUE "ProductName", "De9de9 Charge" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
 import 'package:equatable/equatable.dart';
 
 /// One past sale, as listed in the history and the monthly statement. The

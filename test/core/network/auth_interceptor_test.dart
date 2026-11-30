@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/error/api_error_code.dart';
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/failure_mapper.dart';
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/network/auth_interceptor.dart';
-import 'package:de9de9_scanner/core/network/token_refresher.dart';
-import 'package:de9de9_scanner/core/session/app_install.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/error/api_error_code.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/failure_mapper.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/network/auth_interceptor.dart';
+import 'package:de9de9_charge/core/network/token_refresher.dart';
+import 'package:de9de9_charge/core/session/app_install.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

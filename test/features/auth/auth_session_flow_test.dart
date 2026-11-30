@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/session/app_install.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
-import 'package:de9de9_scanner/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:de9de9_scanner/features/auth/data/models/login_response_model.dart';
-import 'package:de9de9_scanner/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/session/app_install.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
+import 'package:de9de9_charge/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:de9de9_charge/features/auth/data/models/login_response_model.dart';
+import 'package:de9de9_charge/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

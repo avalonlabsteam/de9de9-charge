@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/presentation/widgets/sale_receipt_view.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/presentation/widgets/sale_receipt_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';

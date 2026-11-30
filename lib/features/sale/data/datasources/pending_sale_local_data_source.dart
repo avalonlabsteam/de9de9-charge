@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:de9de9_scanner/features/sale/data/models/sale_models.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/data/models/sale_models.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The sale without a receipt, one per agent (two agents may share a phone).

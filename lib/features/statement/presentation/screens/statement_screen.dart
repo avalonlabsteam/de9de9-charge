@@ -1,12 +1,13 @@
-import 'package:de9de9_scanner/core/widgets/label_value_row.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/failure_view.dart';
-import 'package:de9de9_scanner/features/history/presentation/widgets/sale_record_tile.dart';
-import 'package:de9de9_scanner/features/statement/domain/entities/monthly_statement.dart';
-import 'package:de9de9_scanner/features/statement/presentation/cubit/statement_cubit.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/failure_view.dart';
+import 'package:de9de9_charge/core/widgets/label_value_row.dart';
+import 'package:de9de9_charge/features/history/presentation/widgets/sale_record_tile.dart';
+import 'package:de9de9_charge/features/statement/domain/entities/monthly_statement.dart';
+import 'package:de9de9_charge/features/statement/presentation/cubit/statement_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// "Relevé du mois": what the agent sold, earned, owed and handed over.
@@ -76,7 +77,7 @@ class _MonthBar extends StatelessWidget {
         children: [
           IconButton(
             onPressed: loading ? null : onPrevious,
-            icon: const Icon(Icons.chevron_left_rounded),
+            icon: const Icon(LucideIcons.chevronLeftDir),
           ),
           Expanded(
             child: Text(
@@ -88,7 +89,7 @@ class _MonthBar extends StatelessWidget {
           ),
           IconButton(
             onPressed: loading ? null : onNext,
-            icon: const Icon(Icons.chevron_right_rounded),
+            icon: const Icon(LucideIcons.chevronRightDir),
           ),
         ],
       ),
@@ -152,7 +153,7 @@ class _StatementBody extends StatelessWidget {
                   leading: const CircleAvatar(
                     backgroundColor: Color(0x1F2E9D5B),
                     foregroundColor: AppColors.success,
-                    child: Icon(Icons.handshake_rounded),
+                    child: Icon(LucideIcons.handshake),
                   ),
                   title: Text(
                     Formatters.money(settlement.amountDzd),

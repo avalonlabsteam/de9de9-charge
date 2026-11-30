@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/features/auth/domain/repositories/auth_repository.dart';
+import 'package:de9de9_charge/features/auth/domain/repositories/auth_repository.dart';
 
 class RestoreSessionUseCase {
   const RestoreSessionUseCase(this._repository);

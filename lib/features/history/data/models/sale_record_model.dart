@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
 
 abstract final class SaleRecordModel {
   static SaleRecord? tryFromJson(Map<String, dynamic> json) {

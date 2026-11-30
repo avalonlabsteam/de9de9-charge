@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/location/location_service.dart';
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/features/visit/data/models/visit_model.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/core/location/location_service.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/features/visit/data/models/visit_model.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class VisitRemoteDataSource {

@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/domain/repositories/sale_repository.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/domain/repositories/sale_repository.dart';
 
 /// The sale left without a receipt (app killed, network lost), if any.
 class GetPendingSaleUseCase {

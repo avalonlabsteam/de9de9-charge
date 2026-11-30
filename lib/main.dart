@@ -1,8 +1,8 @@
-import 'package:de9de9_scanner/app.dart';
-import 'package:de9de9_scanner/core/config/app_config.dart';
-import 'package:de9de9_scanner/core/di/injector.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
-import 'package:de9de9_scanner/features/auth/domain/usecases/restore_session_use_case.dart';
+import 'package:de9de9_charge/app.dart';
+import 'package:de9de9_charge/core/config/app_config.dart';
+import 'package:de9de9_charge/core/di/injector.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
+import 'package:de9de9_charge/features/auth/domain/usecases/restore_session_use_case.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
@@ -39,5 +39,5 @@ Future<void> main() async {
   // straight on home or on login.
   await sl<RestoreSessionUseCase>()();
 
-  runApp(const ScannerApp());
+  runApp(const De9de9ChargeApp());
 }

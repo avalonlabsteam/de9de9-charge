@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/offers.dart';
 import 'package:equatable/equatable.dart';
 
 /// What a sale sells, as the API numbers it.

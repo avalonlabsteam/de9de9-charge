@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/professional.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/offers.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/professional.dart';
 import 'package:equatable/equatable.dart';
 
 /// A scan of a pro's QR code: who they are and what may be sold to them.

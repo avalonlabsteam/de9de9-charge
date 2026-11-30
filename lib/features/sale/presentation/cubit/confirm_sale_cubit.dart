@@ -1,9 +1,9 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_attempt.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/domain/usecases/confirm_sale_use_case.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_attempt.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/domain/usecases/confirm_sale_use_case.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

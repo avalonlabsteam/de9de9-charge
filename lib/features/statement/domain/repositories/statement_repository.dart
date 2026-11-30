@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/statement/domain/entities/monthly_statement.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/statement/domain/entities/monthly_statement.dart';
 
 abstract interface class StatementRepository {
   /// The statement of [month] (its year and month count), or of the current

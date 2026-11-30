@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/auth/domain/usecases/login_use_case.dart';
-import 'package:de9de9_scanner/features/auth/presentation/cubit/login_state.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/auth/domain/usecases/login_use_case.dart';
+import 'package:de9de9_charge/features/auth/presentation/cubit/login_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Signs the agent in. On success the session opens and the router leaves the

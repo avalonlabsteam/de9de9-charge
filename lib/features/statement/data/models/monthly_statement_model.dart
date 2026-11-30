@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/history/data/models/sale_record_model.dart';
-import 'package:de9de9_scanner/features/statement/domain/entities/monthly_statement.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/history/data/models/sale_record_model.dart';
+import 'package:de9de9_charge/features/statement/domain/entities/monthly_statement.dart';
 
 abstract final class MonthlyStatementModel {
   static MonthlyStatement fromJson(Map<String, dynamic> json) {

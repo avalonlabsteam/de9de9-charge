@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
 
 /// How a tap on "Confirmer et encaisser" ended.
 sealed class SaleAttempt {

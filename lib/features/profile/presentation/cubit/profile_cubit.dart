@@ -1,10 +1,10 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
-import 'package:de9de9_scanner/features/auth/domain/usecases/logout_use_case.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
-import 'package:de9de9_scanner/features/home/domain/usecases/agent_day_use_cases.dart';
-import 'package:de9de9_scanner/features/profile/domain/usecases/update_profile_photo_use_case.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/features/auth/domain/usecases/logout_use_case.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/features/home/domain/usecases/agent_day_use_cases.dart';
+import 'package:de9de9_charge/features/profile/domain/usecases/update_profile_photo_use_case.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

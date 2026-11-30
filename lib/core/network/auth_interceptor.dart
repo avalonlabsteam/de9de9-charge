@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:de9de9_scanner/core/error/api_error_code.dart';
-import 'package:de9de9_scanner/core/error/exceptions.dart';
-import 'package:de9de9_scanner/core/error/failure_mapper.dart';
-import 'package:de9de9_scanner/core/network/token_refresher.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/error/api_error_code.dart';
+import 'package:de9de9_charge/core/error/exceptions.dart';
+import 'package:de9de9_charge/core/error/failure_mapper.dart';
+import 'package:de9de9_charge/core/network/token_refresher.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 
 /// Signs every call and keeps the session honest:

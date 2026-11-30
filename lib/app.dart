@@ -1,20 +1,21 @@
-import 'package:de9de9_scanner/core/config/app_config.dart';
-import 'package:de9de9_scanner/core/di/injector.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/routing/app_router.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/config/app_config.dart';
+import 'package:de9de9_charge/core/di/injector.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/routing/app_router.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/theme/system_bars.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ScannerApp extends StatefulWidget {
-  const ScannerApp({super.key});
+class De9de9ChargeApp extends StatefulWidget {
+  const De9de9ChargeApp({super.key});
 
   @override
-  State<ScannerApp> createState() => _ScannerAppState();
+  State<De9de9ChargeApp> createState() => _De9de9ChargeAppState();
 }
 
-class _ScannerAppState extends State<ScannerApp> {
+class _De9de9ChargeAppState extends State<De9de9ChargeApp> {
   late final GoRouter _router = createAppRouter(sl<AuthSession>());
 
   @override
@@ -36,7 +37,8 @@ class _ScannerAppState extends State<ScannerApp> {
       supportedLocales: const [Locale('fr')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) {
-        final app = child ?? const SizedBox.shrink();
+        // Status and navigation bar icons that follow light / dark mode.
+        final app = SystemBars(child: child ?? const SizedBox.shrink());
         return devMode
             ? Banner(
                 message: 'DEV',

@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
 
 abstract interface class AuthRepository {
   /// [login] is the agent's e-mail or phone number. Opens the session.

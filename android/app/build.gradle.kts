@@ -21,7 +21,7 @@ if (!hasReleaseKey) {
 }
 
 android {
-    namespace = "dz.de9de9.scanner"
+    namespace = "dz.avalonlabs.de9de9_charge"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -39,7 +39,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dz.de9de9.scanner"
+        applicationId = "dz.avalonlabs.de9de9_charge"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

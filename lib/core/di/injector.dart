@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/config/app_config.dart';
-import 'package:de9de9_scanner/core/di/modules/core_module.dart';
-import 'package:de9de9_scanner/core/di/modules/feature_modules.dart';
+import 'package:de9de9_charge/core/config/app_config.dart';
+import 'package:de9de9_charge/core/di/modules/core_module.dart';
+import 'package:de9de9_charge/core/di/modules/feature_modules.dart';
 import 'package:get_it/get_it.dart';
 
 /// The app's service locator.

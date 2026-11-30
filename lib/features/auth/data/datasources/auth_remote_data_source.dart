@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/session/app_install.dart';
-import 'package:de9de9_scanner/features/auth/data/models/login_response_model.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/session/app_install.dart';
+import 'package:de9de9_charge/features/auth/data/models/login_response_model.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class AuthRemoteDataSource {

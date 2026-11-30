@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/error/api_error_code.dart';
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/exceptions.dart';
-import 'package:de9de9_scanner/core/error/failure_mapper.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
+import 'package:de9de9_charge/core/error/api_error_code.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/exceptions.dart';
+import 'package:de9de9_charge/core/error/failure_mapper.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
 
 /// The answer of a repository: [Success] or [Failure], never a thrown error.
 sealed class Result<T> {

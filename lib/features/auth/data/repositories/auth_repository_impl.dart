@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/error/exceptions.dart';
-import 'package:de9de9_scanner/core/error/guard.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
-import 'package:de9de9_scanner/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
-import 'package:de9de9_scanner/features/auth/domain/repositories/auth_repository.dart';
+import 'package:de9de9_charge/core/error/exceptions.dart';
+import 'package:de9de9_charge/core/error/guard.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
+import 'package:de9de9_charge/features/auth/data/datasources/auth_remote_data_source.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   const AuthRepositoryImpl({required this._remote, required this._session});
