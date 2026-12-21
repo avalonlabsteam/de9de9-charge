@@ -453,7 +453,7 @@ create accounts; De9de9 Charge does not.
 
 | | |
 |---|---|
-| Flutter | 3.50 (Dart 3.14) |
+| Flutter | 3.50.3 or newer (Dart 3.14.3), required in `pubspec.yaml` |
 | Android build | Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20, compile and target SDK 36, min SDK 24 |
 | iOS | Deployment target 15.0, dependencies through CocoaPods (`ios/Podfile`) |
 | Release signing | `android/key.properties` + `android/de9de9-charge-upload.jks` (gitignored) |
