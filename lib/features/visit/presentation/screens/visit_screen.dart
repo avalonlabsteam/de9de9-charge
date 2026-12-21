@@ -1,17 +1,18 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/widgets/app_snack_bar.dart';
-import 'package:de9de9_scanner/core/widgets/info_banner.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/presentation/confirm_sale_args.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
-import 'package:de9de9_scanner/features/visit/presentation/cubit/visit_cubit.dart';
-import 'package:de9de9_scanner/features/visit/presentation/widgets/offer_tiles.dart';
-import 'package:de9de9_scanner/features/visit/presentation/widgets/professional_header.dart';
-import 'package:de9de9_scanner/features/visit/presentation/widgets/visit_countdown.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/widgets/app_snack_bar.dart';
+import 'package:de9de9_charge/core/widgets/info_banner.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/presentation/confirm_sale_args.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/features/visit/presentation/cubit/visit_cubit.dart';
+import 'package:de9de9_charge/features/visit/presentation/widgets/offer_tiles.dart';
+import 'package:de9de9_charge/features/visit/presentation/widgets/professional_header.dart';
+import 'package:de9de9_charge/features/visit/presentation/widgets/visit_countdown.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The scanned pro, and the only things the agent may sell them.
@@ -76,7 +77,7 @@ class _VisitScreenState extends State<VisitScreen> {
           appBar: AppBar(
             leading: IconButton(
               onPressed: () => context.go(AppRoutes.home),
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(LucideIcons.x),
             ),
             title: VisitCountdown(
               key: ValueKey(visit.visitId),
@@ -95,7 +96,7 @@ class _VisitScreenState extends State<VisitScreen> {
                         dimension: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Icon(Icons.refresh_rounded),
+                    : const Icon(LucideIcons.refreshCw),
               ),
             ],
           ),
@@ -152,7 +153,7 @@ class _VisitScreenState extends State<VisitScreen> {
             minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             child: OutlinedButton.icon(
               onPressed: () => context.pushReplacement(AppRoutes.scan),
-              icon: const Icon(Icons.qr_code_scanner_rounded),
+              icon: const Icon(LucideIcons.scanQrCode),
               label: const Text(AppStrings.scanAnother),
             ),
           ),

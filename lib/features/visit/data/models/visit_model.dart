@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/professional.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/offers.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/professional.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
 
 /// `POST /visits` answer.
 abstract final class VisitModel {

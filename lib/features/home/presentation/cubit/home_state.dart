@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
 import 'package:equatable/equatable.dart';
 
 enum HomeStatus { loading, ready, failure }

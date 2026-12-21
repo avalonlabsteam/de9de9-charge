@@ -1,19 +1,20 @@
-import 'package:de9de9_scanner/core/di/injector.dart';
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/location/location_service.dart';
-import 'package:de9de9_scanner/core/routing/app_routes.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/app_snack_bar.dart';
-import 'package:de9de9_scanner/core/widgets/failure_view.dart';
-import 'package:de9de9_scanner/core/widgets/gradient_button.dart';
-import 'package:de9de9_scanner/core/widgets/info_banner.dart';
-import 'package:de9de9_scanner/core/widgets/pro_avatar.dart';
-import 'package:de9de9_scanner/features/home/presentation/cubit/home_cubit.dart';
-import 'package:de9de9_scanner/features/home/presentation/cubit/home_state.dart';
-import 'package:de9de9_scanner/features/home/presentation/widgets/day_summary_cards.dart';
-import 'package:de9de9_scanner/features/sale/presentation/confirm_sale_args.dart';
+import 'package:de9de9_charge/core/di/injector.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/location/location_service.dart';
+import 'package:de9de9_charge/core/routing/app_routes.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/app_snack_bar.dart';
+import 'package:de9de9_charge/core/widgets/failure_view.dart';
+import 'package:de9de9_charge/core/widgets/gradient_button.dart';
+import 'package:de9de9_charge/core/widgets/info_banner.dart';
+import 'package:de9de9_charge/core/widgets/pro_avatar.dart';
+import 'package:de9de9_charge/features/home/presentation/cubit/home_cubit.dart';
+import 'package:de9de9_charge/features/home/presentation/cubit/home_state.dart';
+import 'package:de9de9_charge/features/home/presentation/widgets/day_summary_cards.dart';
+import 'package:de9de9_charge/features/sale/presentation/confirm_sale_args.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -61,7 +62,7 @@ class _HomeScreenState extends State<HomeScreen> {
               IconButton(
                 tooltip: AppStrings.history,
                 onPressed: () => context.push(AppRoutes.history),
-                icon: const Icon(Icons.receipt_long_rounded),
+                icon: const Icon(LucideIcons.receiptText),
               ),
               Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
@@ -140,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   minimum: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                   child: GradientButton(
                     label: AppStrings.scanButton,
-                    icon: Icons.qr_code_scanner_rounded,
+                    icon: LucideIcons.scanQrCode,
                     height: 64,
                     onPressed: () => context.push(AppRoutes.scan),
                   ),

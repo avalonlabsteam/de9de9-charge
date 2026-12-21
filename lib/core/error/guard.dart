@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/error/failure_mapper.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
+import 'package:de9de9_charge/core/error/failure_mapper.dart';
+import 'package:de9de9_charge/core/error/result.dart';
 
 /// Runs a data-source call and answers a [Result]: the one place repositories
 /// turn thrown errors into failures. The mapper logs each one (request, server

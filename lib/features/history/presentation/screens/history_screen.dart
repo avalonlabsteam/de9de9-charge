@@ -1,11 +1,12 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/core/widgets/app_snack_bar.dart';
-import 'package:de9de9_scanner/core/widgets/failure_view.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
-import 'package:de9de9_scanner/features/history/presentation/cubit/history_cubit.dart';
-import 'package:de9de9_scanner/features/history/presentation/widgets/sale_record_tile.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/core/widgets/app_snack_bar.dart';
+import 'package:de9de9_charge/core/widgets/failure_view.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/features/history/presentation/cubit/history_cubit.dart';
+import 'package:de9de9_charge/features/history/presentation/widgets/sale_record_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -66,7 +67,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             actions: [
               IconButton(
                 onPressed: () => _pickRange(state),
-                icon: const Icon(Icons.date_range_rounded),
+                icon: const Icon(LucideIcons.calendarRange),
               ),
             ],
           ),
@@ -122,7 +123,11 @@ class _RangeBar extends StatelessWidget {
       child: Row(
         children: [
           if (state.isFiltered)
-            InputChip(label: Text(label), onDeleted: onClear)
+            InputChip(
+              label: Text(label),
+              deleteIcon: const Icon(LucideIcons.x, size: 18),
+              onDeleted: onClear,
+            )
           else
             Text(label, style: Theme.of(context).textTheme.bodyMedium),
           const Spacer(),

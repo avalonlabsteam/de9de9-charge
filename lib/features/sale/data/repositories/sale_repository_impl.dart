@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:de9de9_scanner/core/error/guard.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/session/auth_session.dart';
-import 'package:de9de9_scanner/core/utils/app_logger.dart';
-import 'package:de9de9_scanner/features/sale/data/datasources/pending_sale_local_data_source.dart';
-import 'package:de9de9_scanner/features/sale/data/datasources/sale_remote_data_source.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/domain/repositories/sale_repository.dart';
+import 'package:de9de9_charge/core/error/guard.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/session/auth_session.dart';
+import 'package:de9de9_charge/core/utils/app_logger.dart';
+import 'package:de9de9_charge/features/sale/data/datasources/pending_sale_local_data_source.dart';
+import 'package:de9de9_charge/features/sale/data/datasources/sale_remote_data_source.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/domain/repositories/sale_repository.dart';
 
 class SaleRepositoryImpl implements SaleRepository {
   SaleRepositoryImpl({

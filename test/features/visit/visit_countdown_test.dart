@@ -1,5 +1,6 @@
-import 'package:de9de9_scanner/features/visit/presentation/widgets/visit_countdown.dart';
+import 'package:de9de9_charge/features/visit/presentation/widgets/visit_countdown.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -28,13 +29,13 @@ void main() {
       tester,
       Scaffold(
         appBar: AppBar(
-          leading: const IconButton(onPressed: null, icon: Icon(Icons.close)),
+          leading: const IconButton(onPressed: null, icon: Icon(LucideIcons.x)),
           title: VisitCountdown(
             compact: true,
             deadline: DateTime.now().add(const Duration(minutes: 30)),
           ),
           actions: const [
-            IconButton(onPressed: null, icon: Icon(Icons.refresh)),
+            IconButton(onPressed: null, icon: Icon(LucideIcons.refreshCw)),
           ],
         ),
       ),

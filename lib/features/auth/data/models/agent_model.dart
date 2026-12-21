@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/auth/domain/entities/agent.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/auth/domain/entities/agent.dart';
 
 class AgentModel extends Agent {
   const AgentModel({

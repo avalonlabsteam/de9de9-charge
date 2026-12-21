@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
-import 'package:de9de9_scanner/features/history/domain/repositories/history_repository.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/features/history/domain/repositories/history_repository.dart';
 
 class GetMySalesUseCase {
   const GetMySalesUseCase(this._repository);

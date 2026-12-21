@@ -1,7 +1,8 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/offers.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/offers.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Coins: the range the agent may sell now, or "Limite atteinte".
@@ -15,7 +16,7 @@ class CoinsOfferTile extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!range.canSell) {
       return _OfferTile(
-        icon: Icons.monetization_on_rounded,
+        icon: LucideIcons.coins,
         title: AppStrings.coinPacks,
         subtitle: AppStrings.limitReachedHint,
         trailing: AppStrings.limitReached,
@@ -23,7 +24,7 @@ class CoinsOfferTile extends StatelessWidget {
       );
     }
     return _OfferTile(
-      icon: Icons.monetization_on_rounded,
+      icon: LucideIcons.coins,
       title: AppStrings.coinsRange(
         Formatters.number(range.lowest),
         Formatters.number(range.highest),
@@ -47,7 +48,7 @@ class PlanTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final expiry = plan.expiresOnIfSold;
     return _OfferTile(
-      icon: Icons.workspace_premium_rounded,
+      icon: LucideIcons.crown,
       title: plan.name,
       subtitle: [
         AppStrings.months(plan.durationInMonths),
@@ -123,7 +124,7 @@ class _OfferTile extends StatelessWidget {
                     ),
                   ),
                 ],
-                if (enabled) const Icon(Icons.chevron_right_rounded),
+                if (enabled) const Icon(LucideIcons.chevronRightDir),
               ],
             ),
           ),

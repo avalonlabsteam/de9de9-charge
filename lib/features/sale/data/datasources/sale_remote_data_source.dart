@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/features/sale/data/models/sale_models.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/features/sale/data/models/sale_models.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class SaleRemoteDataSource {

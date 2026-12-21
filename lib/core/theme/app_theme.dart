@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// De9de9 brand colours (shared with the De9de9 app).
@@ -40,6 +42,33 @@ abstract final class AppTheme {
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
 
+  /// The system bars for a screen of [brightness]: dark icons on a light
+  /// screen, light icons on a dark one. Transparent status bar (the screen
+  /// shows through); the navigation bar takes the page colour where Android
+  /// still paints it (it is transparent edge-to-edge).
+  static SystemUiOverlayStyle systemBarsFor(Brightness brightness) {
+    final light = brightness == Brightness.light;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      // Android: the colour of the icons.
+      statusBarIconBrightness: light ? Brightness.dark : Brightness.light,
+      // iOS: the brightness of what is *behind* the text.
+      statusBarBrightness: light ? Brightness.light : Brightness.dark,
+      systemNavigationBarColor: light
+          ? AppColors.lightBackground
+          : AppColors.darkBackground,
+      systemNavigationBarIconBrightness: light
+          ? Brightness.dark
+          : Brightness.light,
+      systemNavigationBarDividerColor: Colors.transparent,
+    );
+  }
+
+  /// Over the camera (always black): light icons whatever the mode.
+  static final SystemUiOverlayStyle systemBarsOverCamera = systemBarsFor(
+    Brightness.dark,
+  ).copyWith(systemNavigationBarColor: Colors.black);
+
   static ThemeData _build(Brightness brightness) {
     final isLight = brightness == Brightness.light;
     final scheme = ColorScheme.fromSeed(
@@ -63,6 +92,15 @@ abstract final class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       fontFamily: _font,
+      // The app bars' own back and close buttons, in Lucide like the rest.
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) => Icon(
+          Theme.of(context).platform == TargetPlatform.iOS
+              ? LucideIcons.chevronLeftDir
+              : LucideIcons.arrowLeftDir,
+        ),
+        closeButtonIconBuilder: (_) => const Icon(LucideIcons.x),
+      ),
       scaffoldBackgroundColor: isLight
           ? AppColors.lightBackground
           : AppColors.darkBackground,
@@ -71,6 +109,9 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // Transparent app bars would otherwise read as dark and always get
+        // white icons: invisible on the light page.
+        systemOverlayStyle: systemBarsFor(brightness),
         centerTitle: false,
         foregroundColor: scheme.onSurface,
         titleTextStyle: TextStyle(

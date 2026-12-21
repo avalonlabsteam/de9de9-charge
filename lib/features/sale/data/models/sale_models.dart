@@ -1,8 +1,8 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_draft.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/visit/data/models/visit_model.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_draft.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/visit/data/models/visit_model.dart';
 
 /// The body of `POST /visits/{visitId}/sales`: the number of coins or the
 /// plan id, and the key. Never a price.

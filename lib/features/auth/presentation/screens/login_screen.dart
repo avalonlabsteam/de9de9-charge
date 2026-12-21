@@ -1,10 +1,11 @@
-import 'package:de9de9_scanner/core/l10n/app_strings.dart';
-import 'package:de9de9_scanner/core/widgets/gradient_button.dart';
-import 'package:de9de9_scanner/core/widgets/info_banner.dart';
-import 'package:de9de9_scanner/features/auth/presentation/cubit/login_cubit.dart';
-import 'package:de9de9_scanner/features/auth/presentation/cubit/login_state.dart';
+import 'package:de9de9_charge/core/l10n/app_strings.dart';
+import 'package:de9de9_charge/core/widgets/gradient_button.dart';
+import 'package:de9de9_charge/core/widgets/info_banner.dart';
+import 'package:de9de9_charge/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:de9de9_charge/features/auth/presentation/cubit/login_state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -102,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ],
                             decoration: const InputDecoration(
                               labelText: AppStrings.loginField,
-                              prefixIcon: Icon(Icons.person_outline_rounded),
+                              prefixIcon: Icon(LucideIcons.user),
                             ),
                             validator: _required,
                           ),
@@ -116,17 +117,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             onFieldSubmitted: (_) => _submit(),
                             decoration: InputDecoration(
                               labelText: AppStrings.passwordField,
-                              prefixIcon: const Icon(
-                                Icons.lock_outline_rounded,
-                              ),
+                              prefixIcon: const Icon(LucideIcons.lock),
                               suffixIcon: IconButton(
                                 onPressed: context
                                     .read<LoginCubit>()
                                     .togglePasswordVisibility,
                                 icon: Icon(
                                   state.obscurePassword
-                                      ? Icons.visibility_rounded
-                                      : Icons.visibility_off_rounded,
+                                      ? LucideIcons.eye
+                                      : LucideIcons.eyeOff,
                                 ),
                               ),
                             ),

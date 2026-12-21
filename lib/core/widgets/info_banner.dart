@@ -1,4 +1,5 @@
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum InfoBannerTone { info, warning, danger, success }
@@ -21,10 +22,10 @@ class InfoBanner extends StatelessWidget {
   final VoidCallback? onAction;
 
   (Color, IconData) get _style => switch (tone) {
-    InfoBannerTone.info => (AppColors.primaryStrong, Icons.info_rounded),
-    InfoBannerTone.warning => (AppColors.warning, Icons.warning_amber_rounded),
-    InfoBannerTone.danger => (AppColors.danger, Icons.error_rounded),
-    InfoBannerTone.success => (AppColors.success, Icons.check_circle_rounded),
+    InfoBannerTone.info => (AppColors.primaryStrong, LucideIcons.info),
+    InfoBannerTone.warning => (AppColors.warning, LucideIcons.triangleAlert),
+    InfoBannerTone.danger => (AppColors.danger, LucideIcons.circleAlert),
+    InfoBannerTone.success => (AppColors.success, LucideIcons.circleCheckBig),
   };
 
   @override

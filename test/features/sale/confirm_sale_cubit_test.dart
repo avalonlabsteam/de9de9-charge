@@ -1,10 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_item.dart';
-import 'package:de9de9_scanner/features/sale/domain/entities/sale_receipt.dart';
-import 'package:de9de9_scanner/features/sale/domain/usecases/confirm_sale_use_case.dart';
-import 'package:de9de9_scanner/features/sale/presentation/cubit/confirm_sale_cubit.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_item.dart';
+import 'package:de9de9_charge/features/sale/domain/entities/sale_receipt.dart';
+import 'package:de9de9_charge/features/sale/domain/usecases/confirm_sale_use_case.dart';
+import 'package:de9de9_charge/features/sale/presentation/cubit/confirm_sale_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fakes.dart';

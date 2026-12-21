@@ -1,7 +1,7 @@
-import 'package:de9de9_scanner/core/network/api_endpoints.dart';
-import 'package:de9de9_scanner/core/utils/formatters.dart';
-import 'package:de9de9_scanner/features/history/data/models/sale_record_model.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/core/network/api_endpoints.dart';
+import 'package:de9de9_charge/core/utils/formatters.dart';
+import 'package:de9de9_charge/features/history/data/models/sale_record_model.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
 import 'package:dio/dio.dart';
 
 abstract interface class HistoryRemoteDataSource {

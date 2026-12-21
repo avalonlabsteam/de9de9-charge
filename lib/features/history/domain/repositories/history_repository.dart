@@ -1,5 +1,5 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/history/domain/entities/sale_record.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/history/domain/entities/sale_record.dart';
 
 abstract interface class HistoryRepository {
   /// Newest first. [from] / [to] are calendar days, both included.

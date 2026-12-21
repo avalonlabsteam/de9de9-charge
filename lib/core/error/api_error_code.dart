@@ -20,6 +20,17 @@ enum ApiErrorCode {
   limitDaily('LIMIT_DAILY'),
   idempotencyConflict('IDEMPOTENCY_CONFLICT'),
 
+  /// The refresh token is unknown, was replaced by a newer sign-in on this
+  /// phone, or was sent from another phone.
+  sessionInvalid('SESSION_INVALID'),
+
+  /// This phone's session was ended: signed out, ended by an admin, a new
+  /// password, or the account reactivated after a suspension.
+  sessionRevoked('SESSION_REVOKED'),
+
+  /// The app was not used for 30 days.
+  sessionExpired('SESSION_EXPIRED'),
+
   /// No code, or one this build does not know.
   unknown('');
 
@@ -41,6 +52,13 @@ enum ApiErrorCode {
   /// range, the plan is no longer offered): load the visit again.
   bool get requiresVisitReload => switch (this) {
     coinsOutOfRange || coinsNotInStep || planUnavailable => true,
+    _ => false,
+  };
+
+  /// The server ended this phone's session (a `401` that a refresh cannot
+  /// fix): sign out and show its message.
+  bool get endsSession => switch (this) {
+    sessionInvalid || sessionRevoked || sessionExpired => true,
     _ => false,
   };
 

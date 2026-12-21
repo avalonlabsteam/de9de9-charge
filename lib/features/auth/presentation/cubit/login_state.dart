@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
 import 'package:equatable/equatable.dart';
 
 enum LoginStatus { idle, submitting, failure }

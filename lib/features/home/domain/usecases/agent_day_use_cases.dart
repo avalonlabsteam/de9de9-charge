@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
-import 'package:de9de9_scanner/features/home/domain/repositories/agent_repository.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/features/home/domain/repositories/agent_repository.dart';
 
 class GetAgentDayUseCase {
   const GetAgentDayUseCase(this._repository);

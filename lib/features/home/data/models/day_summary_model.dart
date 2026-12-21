@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/auth/data/models/agent_model.dart';
-import 'package:de9de9_scanner/features/home/domain/entities/day_summary.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/auth/data/models/agent_model.dart';
+import 'package:de9de9_charge/features/home/domain/entities/day_summary.dart';
 
 abstract final class DaySummaryModel {
   static DaySummary fromJson(Map<String, dynamic> json) => DaySummary(

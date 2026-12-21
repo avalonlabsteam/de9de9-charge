@@ -1,6 +1,6 @@
-import 'package:de9de9_scanner/core/session/session_tokens.dart';
-import 'package:de9de9_scanner/core/utils/json_read.dart';
-import 'package:de9de9_scanner/features/auth/data/models/agent_model.dart';
+import 'package:de9de9_charge/core/session/session_tokens.dart';
+import 'package:de9de9_charge/core/utils/json_read.dart';
+import 'package:de9de9_charge/features/auth/data/models/agent_model.dart';
 
 /// `POST /auth/login` → `{ token, refreshToken, accessTokenExpiry, agent }`.
 class LoginResponseModel {
@@ -9,7 +9,12 @@ class LoginResponseModel {
   final SessionTokens tokens;
   final AgentModel agent;
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
+  /// [receivedAt]: when the login left the phone (the access token's expiry
+  /// is measured from it, on this phone's clock).
+  factory LoginResponseModel.fromJson(
+    Map<String, dynamic> json, {
+    DateTime? receivedAt,
+  }) {
     final token = json.stringOrNull('token');
     final refreshToken = json.stringOrNull('refreshToken');
     final agentJson = json.object('agent');
@@ -23,7 +28,12 @@ class LoginResponseModel {
         accessToken: token,
         refreshToken: refreshToken,
         agentId: agent.id,
-        accessTokenExpiry: json.instant('accessTokenExpiry'),
+        accessTokenExpiry:
+            SessionTokens.localExpiryOf(
+              token,
+              receivedAt: receivedAt ?? DateTime.now(),
+            ) ??
+            json.instant('accessTokenExpiry'),
       ),
     );
   }

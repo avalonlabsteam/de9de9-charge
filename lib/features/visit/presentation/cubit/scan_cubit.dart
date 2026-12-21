@@ -1,8 +1,8 @@
-import 'package:de9de9_scanner/core/error/app_failure.dart';
-import 'package:de9de9_scanner/core/error/result.dart';
-import 'package:de9de9_scanner/core/location/location_service.dart';
-import 'package:de9de9_scanner/features/visit/domain/entities/visit.dart';
-import 'package:de9de9_scanner/features/visit/domain/usecases/start_visit_use_case.dart';
+import 'package:de9de9_charge/core/error/app_failure.dart';
+import 'package:de9de9_charge/core/error/result.dart';
+import 'package:de9de9_charge/core/location/location_service.dart';
+import 'package:de9de9_charge/features/visit/domain/entities/visit.dart';
+import 'package:de9de9_charge/features/visit/domain/usecases/start_visit_use_case.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

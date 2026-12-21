@@ -1,4 +1,4 @@
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The main call to action of a screen, in the brand gradient.

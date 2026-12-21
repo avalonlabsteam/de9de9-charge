@@ -1,12 +1,13 @@
-import 'package:de9de9_scanner/core/theme/app_theme.dart';
+import 'package:de9de9_charge/core/theme/app_theme.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppSnackBar {
   static void error(BuildContext context, String message) =>
-      _show(context, message, AppColors.danger, Icons.error_rounded);
+      _show(context, message, AppColors.danger, LucideIcons.circleAlert);
 
   static void success(BuildContext context, String message) =>
-      _show(context, message, AppColors.success, Icons.check_circle_rounded);
+      _show(context, message, AppColors.success, LucideIcons.circleCheckBig);
 
   static void _show(
     BuildContext context,
